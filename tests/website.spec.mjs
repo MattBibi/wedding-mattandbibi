@@ -49,6 +49,23 @@ test('Brazilian Portuguese browser gets Portuguese on first visit',async({browse
  const page=await context.newPage();await page.goto('http://127.0.0.1:8080');
  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');await context.close();
 });
+test('mobile hero artwork extends behind the invitation in both languages and themes',async({page})=>{
+ await page.setViewportSize({width:320,height:740});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for (const [lang, title] of [['en','Our favourite'],['pt','Nossa forma']]) {
+  await page.goto('/?lang='+lang);
+  await expect(page.locator('#hero-title')).toContainText(title);
+  const art = page.locator(lang === 'en' ? '.hero-art:not(.hero-art-au)' : '.hero-art-au');
+  if (lang === 'pt') await page.getByRole('switch').click();
+  await expect(art).toHaveCSS('opacity','1');
+  const copyBounds = await page.locator('.hero-copy').boundingBox();
+  const artBounds = await art.boundingBox();
+  expect(artBounds.y).toBeLessThanOrEqual(copyBounds.y);
+  expect(artBounds.y + artBounds.height).toBeGreaterThanOrEqual(copyBounds.y + copyBounds.height);
+  expect(artBounds.x).toBeLessThanOrEqual(copyBounds.x);
+  expect(artBounds.x + artBounds.width).toBeGreaterThanOrEqual(copyBounds.x + copyBounds.width);
+ }
+});
 for (const width of [360,390,768,1440]) {
  test('no horizontal overflow at '+width+'px, in both languages',async({page})=>{
   await page.setViewportSize({width,height:900});

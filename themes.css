@@ -46,8 +46,19 @@ html[data-theme=australia] .postmark-australia{display:block}
 .wattle-petal{background:linear-gradient(130deg,#ffe797,#e7b52d 75%);border-radius:55% 45% 60% 40%;height:var(--size)}
 @keyframes petal-sweep{0%{transform:translate(0,0) rotate(0deg);opacity:0}7%{opacity:.9}92%{opacity:.85}100%{transform:translate(calc(100vw + 90px),var(--drift)) rotate(680deg);opacity:0}}
 @media(max-width:560px){
- .hero .hero-art-au{inset:auto 0 0;height:auto}
- .scene-effects{inset:auto 0 0;aspect-ratio:1586/992}
+ .hero{display:flex;flex-direction:column;min-height:clamp(24rem,112vw,33rem);padding-bottom:24px}
+ /* Use the same crop for both illustrations and their animated details. */
+ .hero .hero-art,.hero .scene-effects{
+  position:absolute;
+  inset:0 auto 0 80%;
+  width:auto;
+  min-width:100%;
+  height:100%;
+  aspect-ratio:1585/992;
+  transform:translateX(-80%);
+ }
+ html[data-theme] .hero-shade{background:linear-gradient(180deg,#190f2294,#190f22b8 64%,#190f2266 88%,transparent)}
+ .hero .hero-copy{text-shadow:0 2px 4px #10091ae6,0 3px 15px #10091aab}
  .bird-australia{width:11%;top:39%;right:7%}
  .envelope-trigger.wax-seal,html[data-theme=australia] .envelope-trigger.wax-seal{width:116px;height:116px;min-width:116px;bottom:45px;padding:22px 17px 27px;gap:4px}
  .wax-seal .seal-monogram,html[data-theme=australia] .wax-seal .seal-monogram{font-size:22px}
