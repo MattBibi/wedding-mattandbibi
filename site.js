@@ -160,9 +160,11 @@ let isSubmitting = false;
 let lastError = '';
 const getSaved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Private browsing remains fully usable. */ } };
+const sharedLanguage = new URLSearchParams(window.location.search).get('lang');
 const languagePreference = getSaved('bm-language');
 const browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-language = languagePreference === 'pt' || languagePreference === 'en' ? languagePreference : browserLanguage.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+language = [sharedLanguage, languagePreference].find((value) => value === 'pt' || value === 'en')
+  ?? (browserLanguage.toLowerCase().startsWith('pt') ? 'pt' : 'en');
 theme = getSaved('bm-theme') === 'australia' ? 'australia' : 'brasil';
 const t = (key) => translations[language][key];
 const form = document.querySelector('#rsvp-form');
@@ -236,7 +238,13 @@ function setTheme(next, persist = true) {
  updateHeritage();
  if (persist) save('bm-theme', next);
 }
-document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => {
+ const next = button.dataset.language;
+ setLanguage(next);
+ const url = new URL(window.location.href);
+ url.searchParams.set('lang', next);
+ window.history.replaceState(window.history.state, '', url);
+}));
 document.querySelector('#culture-switch').addEventListener('click', () => setTheme(theme === 'brasil' ? 'australia' : 'brasil'));
 setLanguage(language, false);
 setTheme(theme, false);

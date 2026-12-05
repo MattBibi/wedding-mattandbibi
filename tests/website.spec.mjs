@@ -12,8 +12,9 @@ test('approved illustration, real details and readable desktop layout', async ({
  expect(errors).toEqual([]);
 });
 test('language and visual theme are independent, translated and persistent', async({page})=>{
- await page.goto('/');
+ await page.goto('/?invite=guest#home');
  await page.getByRole('button',{name:'PT-BR',exact:true}).click();
+ await expect(page).toHaveURL(/\?invite=guest&lang=pt#home$/);
  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
  await expect(page.locator('#hero-title')).toContainText('Nossa forma');
  await expect(page.locator('label[for=guest-name]')).toHaveText('Seu nome');
@@ -24,9 +25,24 @@ test('language and visual theme are independent, translated and persistent', asy
  await page.reload();
  await expect(page.locator('html')).toHaveAttribute('data-theme','australia');
  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
+ await page.goto('/');
+ await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
  await page.getByRole('button',{name:'EN',exact:true}).click();
  await expect(page.locator('#hero-title')).toContainText('Our favourite');
  await expect(page.locator('html')).toHaveAttribute('data-theme','australia');
+});
+test('shared language links override browser and saved preferences',async({page})=>{
+ await page.goto('/?lang=pt');
+ await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
+ await expect(page.locator('#hero-title')).toContainText('Nossa forma');
+ await expect(page.locator('label[for=guest-name]')).toHaveText('Seu nome');
+ await page.evaluate(() => localStorage.setItem('bm-language','pt'));
+ await page.goto('/?lang=en');
+ await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await expect(page.locator('#hero-title')).toContainText('Our favourite');
+ await expect(page.locator('label[for=guest-name]')).toHaveText('Your name');
+ await page.goto('/?lang=fr');
+ await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
 });
 test('Brazilian Portuguese browser gets Portuguese on first visit',async({browser})=>{
  const context=await browser.newContext({locale:'pt-BR'});
