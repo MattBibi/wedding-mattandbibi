@@ -49,6 +49,7 @@ const translations = {
     "letterEyebrow": "SOMETHING IN THE POST FOR YOU",
     "letterTitle": "We saved you a little letter.",
     "letterIntro": "The exact date is still to come. For now, let us know if you hope to join us at the church in January 2028.",
+    "openLetterPrompt": "Tap or click the wax seal below to open the RSVP form.",
     "openLetter": "Click to Open",
     "letterSalutation": "Dear family & friends,",
     "letterBody": "We would love you to join us for our church wedding in Porto Alegre in January 2028. While we confirm the exact date, send us a little note to let us know whether you hope to be there.",
@@ -125,6 +126,7 @@ const translations = {
     "letterEyebrow": "CHEGOU UMA CARTINHA PARA VOCÊ",
     "letterTitle": "Guardamos uma cartinha para você.",
     "letterIntro": "A data exata ainda está por vir. Por enquanto, conte para nós se você espera estar conosco na igreja em janeiro de 2028.",
+    "openLetterPrompt": "Toque ou clique no lacre de cera abaixo para abrir o formulário de confirmação de presença.",
     "openLetter": "Clique para Abrir",
     "letterSalutation": "Querida família e queridos amigos,",
     "letterBody": "Vamos adorar ter vocês conosco no nosso casamento na igreja, em Porto Alegre, em janeiro de 2028. Enquanto confirmamos a data exata, deixem um recadinho para contar se esperam estar presentes.",
@@ -251,19 +253,24 @@ setTheme(theme, false);
 const stage = document.querySelector('#envelope-stage');
 const letter = document.querySelector('#rsvp-letter');
 const openButton = document.querySelector('#open-letter');
-// The sealed letter opens only when its wax seal is activated.
-function openLetter() {
+const openPrompt = document.querySelector('#rsvp-open-prompt');
+function openLetter(event) {
  if (stage.classList.contains('is-open')) return;
  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const openedFromPrompt = event.currentTarget === openPrompt;
  openButton.setAttribute('aria-expanded','true');
+ openPrompt.setAttribute('aria-expanded','true');
  stage.classList.add('is-open');
  window.setTimeout(() => {
    letter.inert = false;
-   document.querySelector('#guest-name').focus({preventScroll:true});
+   openPrompt.hidden = true;
+   document.querySelector('#guest-name').focus({preventScroll:!openedFromPrompt});
    openButton.hidden = true;
  }, reduced ? 0 : 1700);
 }
 openButton.addEventListener('click',openLetter);
+openPrompt.addEventListener('click',openLetter);
+openPrompt.hidden = false;
 function updateAttendance() {
  const no = form.querySelector('input[name="Attendance"]:checked')?.value === 'No';
  form.querySelectorAll('.guest-count-row select, #guest-names').forEach((input) => { input.disabled = no; });

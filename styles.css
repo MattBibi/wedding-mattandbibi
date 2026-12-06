@@ -17,8 +17,27 @@ html[data-theme=australia]{--plum:#173b3e;--deep:#112d35;--accent:#365b4a;--gold
 @media(max-width:370px){.wordmark{font-size:27px}.culture-switch{font-size:7px;padding:4px}.preferences{gap:5px}.hero-copy{margin-top:30px}.hero-copy .eyebrow{font-size:7px}h1{font-size:43px}.couple-names{font-size:47px}.hero-location,.hero-date{font-size:21px}.date-note{font-size:16px}.radio-options{gap:13px}.radio-options label{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.letter{transform:none}.hero-art{transition:none}}
 @media print{.site-header,.hero-link,.preferences,.travel,.rsvp-section,footer{display:none}.hero{break-inside:avoid}.hero-copy{position:absolute}.section-pad{padding:30px}.story,.ceremony{display:block}.ceremony-art{display:none}}
-/* A sealed envelope, opened deliberately by its embossed wax seal. */
-.envelope-stage{max-width:760px;min-height:420px;padding:55px 34px 160px;perspective:1200px}
+/* RSVP directions and the sealed envelope. */
+.rsvp-open-prompt {
+ display: grid;
+ justify-items: center;
+ gap: 7px;
+ max-width: min(100%, 30rem);
+ margin: 0 auto;
+ padding: 8px 14px 2px;
+ border: 0;
+ background: transparent;
+ color: var(--accent);
+ font: 700 14px/1.5 var(--sans);
+ text-align: center;
+}
+.rsvp-open-prompt span {
+ text-decoration: underline;
+ text-underline-offset: .2em;
+}
+.rsvp-open-prompt:hover { color: var(--ink); }
+.rsvp-open-arrows { width: 64px; height: 24px; }
+.envelope-stage{max-width:760px;min-height:330px;margin-top:8px;padding:55px 34px 160px;perspective:1200px}
 .envelope-back{height:310px;clip-path:none;border:1px solid #c6a774;border-radius:8px;background:linear-gradient(145deg,#ead6b5,#f6e9d2);box-shadow:0 18px 40px #351b2220}
 .envelope-lining{height:302px;clip-path:none;border-radius:5px}
 .envelope-lid{height:174px;bottom:136px;clip-path:polygon(0 0,100% 0,50% 100%);transform:rotateX(0);transform-origin:50% 0;backface-visibility:hidden;transition:transform .75s ease,opacity .2s .55s}
@@ -35,6 +54,6 @@ html[data-theme=australia]{--plum:#173b3e;--deep:#112d35;--accent:#365b4a;--gold
 html[data-theme=australia] .envelope-trigger.wax-seal{background:radial-gradient(ellipse at 28% 18%,#6b8c6b,#3e6554 48%,#29483c 85%);color:#17372c;box-shadow:0 5px 12px #17372c55,inset 0 0 0 3px #6d8d72,inset 0 0 0 6px #31513f,inset 0 0 0 8px #97ac7980}
 html[data-theme=australia] .wax-seal .seal-monogram,html[data-theme=australia] .wax-seal .seal-words{text-shadow:0 1px 1px #bdc7aa,0 -1px 1px #17372c}
 @media(max-width:850px){.envelope-stage{padding:55px 18px 150px}.letter{width:94%}.is-open .letter{padding:32px 28px 60px}}
-@media(max-width:560px){.envelope-stage{min-height:330px;padding:32px 0 115px}.envelope-back,.envelope-front{height:235px}.envelope-lining{height:227px}.envelope-lid{height:132px;bottom:103px}.envelope-trigger.wax-seal{width:98px;height:98px;min-width:98px;bottom:54px;padding:13px 10px;gap:4px}.wax-seal .seal-monogram{font-size:22px}.wax-seal .seal-words{font-size:11px;max-width:74px}.letter{width:94%;padding:0 20px}.is-open .letter{padding:28px 20px 55px;max-height:1750px}}
+@media(max-width:560px){.envelope-stage{min-height:255px;padding:32px 0 115px}.envelope-back,.envelope-front{height:235px}.envelope-lining{height:227px}.envelope-lid{height:132px;bottom:103px}.envelope-trigger.wax-seal{width:98px;height:98px;min-width:98px;bottom:54px;padding:13px 10px;gap:4px}.wax-seal .seal-monogram{font-size:22px}.wax-seal .seal-words{font-size:11px;max-width:74px}.letter{width:94%;padding:0 20px}.is-open .letter{padding:28px 20px 55px;max-height:1750px}}
 @media(prefers-reduced-motion:reduce){.letter,.is-open .letter{transform:none}.envelope-stage.is-open .envelope-lid{transform:none}}
 

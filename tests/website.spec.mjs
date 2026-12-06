@@ -137,6 +137,29 @@ test('reduced motion opens envelope and permits keyboard form use',async({page})
  await expect(page.locator('#rsvp-letter')).not.toHaveAttribute('inert','');
  await page.locator('#guest-name').focus();await expect(page.locator('#guest-name')).toBeFocused();
 });
+test('the translated RSVP prompt points to the seal and also opens the form', async ({page}) => {
+ for (const [lang, width, height, name] of [
+  ['en', 1440, 900, /wax seal below to open the RSVP form/],
+  ['pt', 320, 650, /lacre de cera abaixo para abrir o formulário/],
+ ]) {
+  await page.setViewportSize({width, height});
+  await page.goto(`/?lang=${lang}#rsvp`);
+  const prompt = page.getByRole('button', {name});
+  const seal = page.locator('#open-letter');
+  await expect(prompt).toBeVisible();
+  await expect(prompt).toHaveAttribute('aria-expanded', 'false');
+  const arrows = await prompt.locator('svg').boundingBox();
+  const wax = await seal.boundingBox();
+  expect(arrows.y + arrows.height).toBeLessThan(wax.y);
+  expect(Math.abs(arrows.x + arrows.width / 2 - wax.x - wax.width / 2)).toBeLessThan(2);
+  if (lang === 'en') await prompt.press('Enter');
+  else await prompt.click();
+  await expect(prompt).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#rsvp-open-prompt')).toBeHidden();
+  await expect(page.locator('#guest-name')).toBeFocused();
+  await expect(page.locator('#guest-name')).toBeInViewport({ratio: 1});
+ }
+});
  test('scroll leaves letter sealed until the wax seal is activated',async({page})=>{
  await page.goto('/');await page.locator('#rsvp').scrollIntoViewIfNeeded();
  await page.waitForTimeout(1200);

@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="./assets/waterfront-harmony-chair-straight.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261205b"><script src="./site.js?v=20261205a" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261205c"><script src="./site.js?v=20261205c" defer></script>
 <link rel="stylesheet" href="./themes.css?v=20261205b">
 </head>
 <body>
@@ -71,6 +71,10 @@
  </section>
  <section class="rsvp-section section-pad" id="rsvp" aria-labelledby="rsvp-heading">
   <div class="section-heading rsvp-heading"><p class="eyebrow" data-i18n="letterEyebrow">SOMETHING IN THE POST FOR YOU</p><h2 id="rsvp-heading" data-i18n="letterTitle">We saved you a little letter.</h2><p data-i18n="letterIntro">The exact date is still to come. For now, let us know if you hope to join us at the church in January 2028.</p></div>
+  <button class="rsvp-open-prompt" id="rsvp-open-prompt" type="button" aria-expanded="false" aria-controls="rsvp-letter" hidden>
+   <span data-i18n="openLetterPrompt">Tap or click the wax seal below to open the RSVP form.</span>
+   <svg class="rsvp-open-arrows" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 25 20m-10-1 10 1-1-10M56 3 39 20m1-10-1 10 10-1"/></svg>
+  </button>
   <div class="envelope-stage" id="envelope-stage">
    <div class="envelope-back" aria-hidden="true"></div><div class="envelope-lining" aria-hidden="true"></div><div class="envelope-lid" aria-hidden="true"></div>
    <div class="letter" id="rsvp-letter" inert>
